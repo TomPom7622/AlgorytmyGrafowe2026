@@ -51,13 +51,15 @@ def ford_fulkerson(G, source, sink):
 
 def main():
     (V, L) = loadWeightedGraph("clique200")
+    if V == 1:
+        return 0
     G=[ [ 0 for _ in range(V) ] for _ in range(V)]
     for v,u,w in L:
         G[v-1][u-1] += 1
         G[u-1][v-1] += 1
     min_flow = float("inf")
     for u in range(1,V):
-        min_flow = min(min_flow, ford_fulkerson(G,0,V-1))
+        min_flow = min(min_flow, ford_fulkerson(G,0,u))
     return min_flow
 
 print(main())

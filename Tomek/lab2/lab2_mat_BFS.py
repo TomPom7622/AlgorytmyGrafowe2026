@@ -25,6 +25,9 @@ def bfs(G,s,t,parent):
 def ford_fulkerson(G, source, sink):
     n = len(G)
 
+    if source == sink:
+        return 0
+
     rG = [ [ G[i][j] for j in range(n)] for i in range(n) ]
     parent = [ None for _ in range(n)]
     max_flow = 0
@@ -50,10 +53,10 @@ def ford_fulkerson(G, source, sink):
     return max_flow
 
 def main():
-    (V, L) = loadDirectedWeightedGraph("flow\\worstcase")
+    (V, L) = loadDirectedWeightedGraph("flow/worstcase")
     G=[ [ 0 for _ in range(V) ] for _ in range(V)]
     for v,u,w in L:
-        G[v-1][u-1] = w
+        G[v-1][u-1] += w
     return ford_fulkerson(G,0,V-1)
 
 print(main())

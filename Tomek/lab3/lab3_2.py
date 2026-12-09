@@ -3,15 +3,13 @@ from dimacs import *
 
 class Node:
     def __init__(self,ind):
-        self.edges = {}    # słownik  mapujący wierzchołki do których są krawędzie na ich wagi
+        self.edges = {}
         self.combined = {ind}
         self.active = True
         self.ind = ind
 
     def addEdge( self, to, weight):
-        self.edges[to] = self.edges.get(to,0) + weight  # dodaj krawędź do zadanego wierzchołka
-                                                    # o zadanej wadze; a jeśli taka krawędź
-                                                    # istnieje, to dodaj do niej wagę
+        self.edges[to] = self.edges.get(to,0) + weight
 
     def delEdge( self, to ):
         del self.edges[to]                              # usuń krawędź do zadanego wierzchołka
@@ -36,8 +34,6 @@ def merge_vertices(G, x, y):
 def minimum_cut_phase(G):
     n = len(G)
     st = [0]
-    last_value = 0
-    pq = []
     ver_sum = [G[v].edges.get(0,0) for v in range(n)]
     visited = [False for _ in range(n)]
     visited[0] = True
@@ -70,10 +66,14 @@ def minimum_cut(G):
 
 
 (V, L) = loadWeightedGraph("cycle")
-G = [ Node(i) for i in range(V) ]
-for (x,y,c) in L:                        # przeglądaj krawędzie z listy
-    print( "krawedz miedzy", x, "i", y,"o wadze", c )   # wypisuj
-for (x,y,c) in L:
-    G[x-1].addEdge(y-1,c)
-    G[y-1].addEdge(x-1,c)
-print(minimum_cut(G))
+if V >= 1:
+    G = [ Node(i) for i in range(V) ]
+    for (x,y,c) in L:                        # przeglądaj krawędzie z listy
+        print( "krawedz miedzy", x, "i", y,"o wadze", c )   # wypisuj
+    for (x,y,c) in L:
+        if x != y:
+            G[x-1].addEdge(y-1,c)
+            G[y-1].addEdge(x-1,c)
+    print(minimum_cut(G))
+else:
+    print(0)
